@@ -2,11 +2,11 @@
    Bump per release; buildId is the field that drives the update check. */
 var IVPLAY = {
     version:    "2.22",
-    buildId:    "ad95e9d7-0c33-428e-b5e1-13e0e03fa462",
-    date:       "10:18 PM 12/13/2026",
+    buildId:    "4387eb80-edea-41d2-8e46-74ea151d89a1",
+    date:       "12:01 PM 12/21/2026",
     url:        "https://github.com/john-iv/iv-play/releases",
-    artMameVer: "0.289 (mame0289-2784-g3fbae46d1d2)",
-    artDate:    "5:18 PM 12/15/2026",
+    artMameVer: "0.289 (mame0289-2831-g7bcdf11ec0f)",
+    artDate:    "1:19 PM 12/21/2026",
     notes: [
         "F1 In-Session Wallpaper Rotation with GPU Crossfades",
         "F1 Wallpaper Pickers Open Directly in the Active Wallpaper Folder",
@@ -14,6 +14,9 @@ var IVPLAY = {
         "Continuous MAME Error & Crash Capture with Immediate Window Return on Exit",
         "Ctrl-F Filter Fixes for System Media Fields, Hyphenated Numbers & mameversion:",
         "Reduced Redundant Redraws & Same-DPI Wallpaper Reuse on Resize",
+        "Ctrl-F devicesource: Filter for Machines Using a MAME Device Source File",
+        "Ctrl-F MAME Commit URL Filter for the Sets a GitHub Commit Affects",
+        "Opt-In Online MAME Source for the Source View & Ctrl-F Commit URLs",
         "See User Guide for Full ChangeLog"
     ]
 };
