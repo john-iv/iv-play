@@ -1,12 +1,12 @@
 /* release.js — read by index.html and IV/Play's "Check for Updates" (F1).
    Bump per release; buildId is the field that drives the update check. */
 var IVPLAY = {
-    version:    "2.22",
-    buildId:    "4387eb80-edea-41d2-8e46-74ea151d89a1",
-    date:       "12:01 PM 12/21/2026",
+    version:    "2.24",
+    buildId:    "e720dd11-9759-4c86-8a82-74f64bb93978",
+    date:       "1:06 PM 12/27/2026",
     url:        "https://github.com/john-iv/iv-play/releases",
-    artMameVer: "0.289 (mame0289-2831-g7bcdf11ec0f)",
-    artDate:    "1:19 PM 12/21/2026",
+    artMameVer: "0.289 (mame0289-2939-ga398d14588e)",
+    artDate:    "9:27 PM 12/27/2026",
     notes: [
         "F1 In-Session Wallpaper Rotation with GPU Crossfades",
         "F1 Wallpaper Pickers Open Directly in the Active Wallpaper Folder",

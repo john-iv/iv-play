@@ -29,24 +29,8 @@
       "name": "John IV"
     },
     "downloadUrl": "https://github.com/john-iv/iv-play/releases/download/Latest/IV-Play.7z",
-    "softwareVersion": "2.22",
+    "softwareVersion": "2.24",
     "keywords": "MAME, Official, IV/Play, benchmarking, MAMEUI, MAME32, MAME32QA, MAMEUI.INFO, icons, snaps, beautiful, snapshots, John IV"
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "VideoObject",
-    "name": "IV/Play Intro (Video 01)",
-    "description": "Demonstration of IV/Play, a high-performance keyboard-driven front-end for MAME, showing game browsing, artwork display, and navigation features.",
-    "thumbnailUrl": "https://i.ytimg.com/vi/yI7Av2Y7CdI/hqdefault.jpg",
-    "embedUrl": "https://www.youtube.com/embed/yI7Av2Y7CdI",
-    "url": "https://www.youtube.com/watch?v=yI7Av2Y7CdI",
-    "uploadDate": "2026-02-20T12:11:53-08:00",
-    "duration": "PT3M54S",
-    "author": {
-      "@type": "Person",
-      "name": "John IV",
-      "url": "https://www.youtube.com/@johniv_44"
-    }
   }
 ]
 </script>
@@ -58,8 +42,15 @@
     <link rel="canonical" href="https://john-iv.github.io/iv-play/">
     <meta property="og:type" content="website">
     <meta property="og:title" content="IV/Play : MAME™ Front-End, Icons, Snapshots &amp; Benchmarks">
-    <meta id="og-description" property="og:description" content="High-performance, keyboard-driven MAME front-end with icons, snapshots, and benchmarks spanning 1997 to present. Download IV/Play 2.22.">
+    <meta id="og-description" property="og:description" content="High-performance, keyboard-driven MAME front-end with icons, snapshots, and benchmarks spanning 1997 to present. Download IV/Play 2.24.">
+    <!-- HOME-PREVIEW:BEGIN -->
     <meta property="og:image" content="https://john-iv.github.io/iv-play/a.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1504">
+    <meta property="og:image:height" content="639">
+    <meta property="og:image:alt" content="Screenshot of IV/Play, a MAME front-end for Windows">
+    <meta name="twitter:card" content="summary_large_image">
+<!-- HOME-PREVIEW:END -->
     <meta property="og:url" content="https://john-iv.github.io/iv-play/">
     <title>IV/Play : MAME™ Front-End, Icons, Snapshots &amp; Benchmarks</title>
     <link rel="icon" href="favicon.ico" sizes="any">
@@ -199,14 +190,183 @@
         }
 
         .click-glow {
-            transition: filter 0.25s ease, transform 0.25s ease;
+            transition: filter 0.25s ease;
         }
         .click-glow:hover {
             filter: drop-shadow(0 0 10px #66CCFF)
                     drop-shadow(0 0 20px #1A1AFF)
                     brightness(1.15);
-            transform: scale(1.01);
         }
+
+        /* ── Main screenshot and gallery ─────────────────────────────────────
+           Screenshots are captured at 150% scaling, so one image pixel is
+           1/1.5 of a CSS pixel: 1504 wide = 1002.67. At that size a 150%
+           display shows them pixel for pixel. Gallery tiles are half of it. */
+        #gallery-open {
+            display: block;
+            width: calc(1504px / 1.5);
+            max-width: 100%;
+        }
+        #preview-img {
+            width: 100%;
+            height: auto;
+        }
+
+        html.gallery-lock {
+            overflow: hidden;
+        }
+        #shots {
+            width: 100%;
+            height: 100%;
+            max-width: none;
+            max-height: none;
+            margin: 0;
+            padding: 0;
+            border: 0;
+            box-sizing: border-box;
+            background: rgba(0, 0, 0, 0.92);
+            color: #DDDDDD;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            font-weight: normal;
+            overscroll-behavior: contain;
+        }
+        #shots[open] {
+            display: flex;
+            flex-direction: column;
+        }
+        #shots::backdrop {
+            background: transparent;
+        }
+        #shots [hidden] {
+            display: none !important;
+        }
+        #shots button {
+            font: inherit;
+            color: inherit;
+            background: none;
+            border: 0;
+            padding: 0;
+            cursor: pointer;
+        }
+        #shots-bar {
+            flex: none;
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            height: 48px;
+            background: #000;
+            padding: 0 24px;
+        }
+        #shots-title {
+            flex: 1;
+            color: #FFFFFF;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+        #shots-bar button {
+            padding: 4px 8px;
+            color: #FFFF00;
+        }
+        #shots-bar button:hover {
+            color: #66CCFF;
+        }
+        #shots button:focus-visible {
+            outline: 3px solid #66CCFF;
+            outline-offset: 2px;
+        }
+
+        #shots-grid {
+            flex: 1;
+            min-height: 0;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            padding: 8px 24px 24px;
+        }
+        #shots-tiles {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+            max-width: calc(4 * 752px / 1.5 + 3 * 16px);
+            margin: 0 auto;
+        }
+        #shots .shot-tile {
+            position: relative;
+            display: block;
+            aspect-ratio: 1504 / 639;
+            overflow: hidden;
+            background: #0b0b14;
+        }
+        #shots .shot-tile img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        #shots .shot-tile span {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            padding: 6px 10px;
+            background: rgba(0, 0, 0, 0.85);
+            color: #FFFFFF;
+            font-size: 0.85em;
+            line-height: 1.35;
+            text-align: left;
+            opacity: 0;
+            transition: opacity 0.15s;
+        }
+        #shots .shot-tile:hover,
+        #shots .shot-tile:focus-visible {
+            box-shadow: 0 0 10px #66CCFF, 0 0 20px #1A1AFF;
+        }
+        #shots .shot-tile:hover span,
+        #shots .shot-tile:focus-visible span,
+        #shots .shot-tile.failed span {
+            opacity: 1;
+        }
+
+        #shots-large {
+            flex: 1;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+        }
+        #shots-stage {
+            position: relative;
+            flex: 1;
+            min-height: 0;
+            margin: 0 24px;
+        }
+        /* Placed on whole screen pixels by the script so it is not resampled. */
+        #shots-stage img {
+            position: absolute;
+        }
+        #shots-caption {
+            flex: none;
+            box-sizing: border-box;
+            width: 100%;
+            max-width: 1100px;
+            min-height: 5.5em;
+            margin: 0 auto;
+            padding: 12px 24px 16px;
+            color: #FFFFFF;
+            line-height: 1.45;
+            text-align: center;
+        }
+
+        @media (max-width: 1500px) {
+            #shots-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        }
+        @media (max-width: 1100px) {
+            #shots-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (max-width: 560px) {
+            #shots-tiles { grid-template-columns: minmax(0, 1fr); }
+            #shots-bar { gap: 8px; padding: 0 10px; }
+            #shots-grid { padding: 8px 10px 16px; }
+            #shots-stage { margin: 0 10px; }
+        }
+        /* ── end gallery ─────────────────────────────────────────────────── */
 
         /* ── README rendered section ─────────────────────────────────────── */
         #readme-content {
@@ -387,32 +547,16 @@
 
     <div class="container">
 
-        <!-- FIXED VIDEO BLOCK (NO RETURN BUTTON, NO LAYOUT SHIFT) -->
-        <div id="video-container" style="max-width:1015px; width:100%; position:relative;">
+        <!-- MAIN SCREENSHOT: opens the gallery. Without JavaScript, or if the gallery
+             list cannot load, the link opens the full-size a.png. -->
+        <a id="gallery-open" href="a.png" title="View screenshots">
             <img id="preview-img"
                  src="a.png"
+                 width="1504" height="639"
                  alt="IV/Play MAME front-end screenshot showing game list and artwork"
-                 class="click-glow"
-                 style="width:100%; display:block; cursor:pointer;"
-                 onclick="loadPlaylist()">
-        </div>
-
-        <script>
-        function loadPlaylist() {
-            const container = document.getElementById('video-container');
-            const preview   = document.getElementById('preview-img');
-            const w = preview.naturalWidth || preview.clientWidth || 16;
-            const h = preview.naturalHeight || preview.clientHeight || 9;
-            container.innerHTML =
-                '<iframe width="' + w + '" height="' + h + '" ' +
-                'src="https://www.youtube.com/embed/videoseries?list=PLnNsN2lu4_jT__2YB_JrczsONjyqw2Vmx&autoplay=1" ' +
-                'title="IV/Play Video Tutorials" frameborder="0" ' +
-                'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" ' +
-                'referrerpolicy="strict-origin-when-cross-origin" allowfullscreen ' +
-                'style="display:block; width:100%; height:auto; aspect-ratio:' + w + '/' + h + ';"></iframe>';
-        }
-        </script>
-        <!-- END FIXED VIDEO BLOCK -->
+                 class="click-glow">
+        </a>
+        <!-- END MAIN SCREENSHOT -->
 
         <h2>About IV/Play</h2>
         <p>
@@ -425,12 +569,12 @@
         <h2>Downloads</h2>
         <!-- HOME-DOWNLOADS:BEGIN -->
 <ul class="download-links" id="download-list">
-    <li><a href="https://github.com/john-iv/iv-play/releases/download/Latest/IV-Play.7z" onclick="gtag(&#39;event&#39;,&#39;download&#39;,{&#39;event_category&#39;:&#39;Downloads&#39;,&#39;event_label&#39;:&quot;IV-Play 2.22 7z&quot;});" class="tooltip">IV/Play <span id="ivplay-version">2.22</span> (.7z) (12:01 PM 12/21/2026)<span class="tooltiptext"><strong>Version 2.22 (12:01 PM 12/21/2026)</strong><br>&bull; F1 In-Session Wallpaper Rotation with GPU Crossfades<br>&bull; F1 Wallpaper Pickers Open Directly in the Active Wallpaper Folder<br>&bull; Aligned F1 Layout &amp; Larger-Font Dropdown Fit<br>&bull; Continuous MAME Error &amp; Crash Capture with Immediate Window Return on Exit<br>&bull; Ctrl-F Filter Fixes for System Media Fields, Hyphenated Numbers &amp; mameversion:<br>&bull; Reduced Redundant Redraws &amp; Same-DPI Wallpaper Reuse on Resize<br>&bull; Ctrl-F devicesource: Filter for Machines Using a MAME Device Source File<br>&bull; Ctrl-F MAME Commit URL Filter for the Sets a GitHub Commit Affects<br>&bull; Opt-In Online MAME Source for the Source View &amp; Ctrl-F Commit URLs<br>&bull; See User Guide for Full ChangeLog</span></a></li>
+    <li><a href="https://github.com/john-iv/iv-play/releases/download/Latest/IV-Play.7z" onclick="gtag(&#39;event&#39;,&#39;download&#39;,{&#39;event_category&#39;:&#39;Downloads&#39;,&#39;event_label&#39;:&quot;IV-Play 2.24 7z&quot;});" class="tooltip">IV/Play <span id="ivplay-version">2.24</span> (.7z) (1:06 PM 12/27/2026)<span class="tooltiptext"><strong>Version 2.24 (1:06 PM 12/27/2026)</strong><br>&bull; F1 In-Session Wallpaper Rotation with GPU Crossfades<br>&bull; F1 Wallpaper Pickers Open Directly in the Active Wallpaper Folder<br>&bull; Aligned F1 Layout &amp; Larger-Font Dropdown Fit<br>&bull; Continuous MAME Error &amp; Crash Capture with Immediate Window Return on Exit<br>&bull; Ctrl-F Filter Fixes for System Media Fields, Hyphenated Numbers &amp; mameversion:<br>&bull; Reduced Redundant Redraws &amp; Same-DPI Wallpaper Reuse on Resize<br>&bull; Ctrl-F devicesource: Filter for Machines Using a MAME Device Source File<br>&bull; Ctrl-F MAME Commit URL Filter for the Sets a GitHub Commit Affects<br>&bull; Opt-In Online MAME Source for the Source View &amp; Ctrl-F Commit URLs<br>&bull; See User Guide for Full ChangeLog</span></a></li>
     <li><a href="IV-Play.User.Guide.pdf" target="_blank" onclick="gtag('event','download',{'event_category':'Downloads','event_label':'User Guide View Online'});">User Guide (PDF)</a></li>
     <li><a href="https://github.com/john-iv/iv-play/releases/download/Latest/Snap.7z" onclick="gtag('event','download',{'event_category':'Downloads','event_label':'MAME Snapshots 7z'});">MAME Snapshots (.7z)</a></li>
     <li><a href="https://github.com/john-iv/iv-play/releases/download/Latest/Icons.7z" onclick="gtag('event','download',{'event_category':'Downloads','event_label':'MAME Icons 7z'});">MAME Icons (.7z)</a></li>
     <li><a href="https://github.com/john-iv/iv-play/releases">Release Page (GitHub)</a></li>
-    <li class="highlight">Art assets updated to MAME 0.289 (mame0289-2831-g7bcdf11ec0f) as of 1:19 PM 12/21/2026</li>
+    <li class="highlight">Art assets updated to MAME 0.289 (mame0289-2939-ga398d14588e) as of 9:27 PM 12/27/2026</li>
 </ul>
 <!-- HOME-DOWNLOADS:END -->
 
@@ -439,8 +583,8 @@
         <h2>Resources</h2>
         <ul class="resources">
             <li><a href="https://github.com/john-iv/iv-play/discussions">Discussion Forum</a></li>
-            <li><a href="https://github.com/john-iv/iv-play/discussions/5">Image Gallery</a></li>
-            <li><a href="https://www.youtube.com/channel/UCyXeXSM_U5P09u8-EppuOoA">Video Tutorials</a></li>
+            <li><a href="#gallery">Image Gallery</a></li>
+            <li><a href="https://www.youtube.com/playlist?list=PLnNsN2lu4_jT__2YB_JrczsONjyqw2Vmx">Video Tutorials</a></li>
         </ul>
 
         <p class="est-line">Est. 8/11/1998 &copy; john iv</p>
@@ -663,5 +807,206 @@
     }
 })();
 </script>
+<!-- SCREENSHOT GALLERY ────────────────────────────────────────────────────
+     Pictures are in the Gallery folder. Their order and descriptions are in
+     gallery.js. Edit that file to change the gallery; nothing here needs updating. -->
+<dialog id="shots" aria-labelledby="shots-title">
+    <div id="shots-bar">
+        <span id="shots-title">IV/Play Screenshots</span>
+        <button type="button" id="shots-prev" hidden>&#9664; Previous</button>
+        <button type="button" id="shots-next" hidden>Next &#9654;</button>
+        <button type="button" id="shots-all" hidden>All</button>
+        <button type="button" id="shots-close">Close</button>
+    </div>
+    <div id="shots-grid"><div id="shots-tiles"></div></div>
+    <div id="shots-large" hidden>
+        <div id="shots-stage"></div>
+        <div id="shots-caption" aria-live="polite"></div>
+    </div>
+</dialog>
+<script src="gallery.js"></script>
+<script>
+(function () {
+    const HASH    = '#gallery';
+    const CAPTURE = 1.5;                 // screenshots are taken at 150% scaling
+
+    const el      = (id) => document.getElementById(id);
+    const link    = el('gallery-open');
+    const dialog  = el('shots');
+    const grid    = el('shots-grid');
+    const tiles   = el('shots-tiles');
+    const large   = el('shots-large');
+    const stage   = el('shots-stage');
+    const caption = el('shots-caption');
+    const title   = el('shots-title');
+    const links   = document.querySelectorAll('a[href="' + HASH + '"]');
+    const shots   = (Array.isArray(window.GALLERY) ? window.GALLERY : [])
+        .filter((row) => Array.isArray(row) && row[0])
+        .map((row) => ({ src: 'Gallery/' + encodeURIComponent(row[0]), text: row[1] || '' }));
+
+    // Without a list or dialog support, every gallery link opens a.png.
+    if (!shots.length || !dialog.showModal) {
+        console.warn('[gallery] unavailable, ' + shots.length + ' pictures listed');
+        links.forEach((a) => { a.href = link.href; });
+        return;
+    }
+
+    let current  = -1;                   // picture in the large view, -1 for the mosaic
+    let ownEntry = false;                // this page added the #gallery history entry
+    let opener   = link;                 // gets the focus back on closing
+
+    // ── Mosaic ──────────────────────────────────────────────────────────
+    // Built the first time the gallery opens, so the page itself loads no pictures.
+    function build() {
+        if (tiles.firstChild) return;
+        tiles.append(...shots.map((s, i) => {
+            const tile = document.createElement('button');
+            const img  = document.createElement('img');
+            const text = document.createElement('span');
+            tile.type = 'button';
+            tile.className = 'shot-tile';
+            img.loading = 'lazy';
+            img.alt = s.text ? '' : 'Screenshot ' + (i + 1);
+            img.onerror = () => tile.classList.add('failed');
+            img.src = s.src;
+            text.textContent = s.text;
+            text.hidden = !s.text;
+            tile.append(img, text);
+            tile.onclick = () => showLarge(i);
+            return tile;
+        }));
+    }
+
+    function setView(isLarge) {
+        grid.hidden   = isLarge;
+        large.hidden  = !isLarge;
+        ['shots-prev', 'shots-next', 'shots-all'].forEach((id) => { el(id).hidden = !isLarge; });
+    }
+
+    function showMosaic() {
+        const last = current;
+        current = -1;
+        setView(false);
+        stage.replaceChildren();
+        title.textContent = 'IV/Play Screenshots';
+        const tile = tiles.children[Math.max(last, 0)];
+        if (tile) tile.focus({ focusVisible: last >= 0 });
+    }
+
+    // ── Large view ──────────────────────────────────────────────────────
+    function showLarge(i) {
+        current = (i + shots.length) % shots.length;
+        const shot = shots[current];
+        const img  = document.createElement('img');
+        setView(true);
+        img.alt = shot.text || 'Screenshot ' + (current + 1);
+        img.style.visibility = 'hidden';          // until its size is known
+        img.onload  = place;
+        img.onerror = () => { if (stage.firstChild === img) caption.textContent = 'This picture could not be loaded. ' + shot.text; };
+        stage.replaceChildren(img);
+        caption.style.transform = '';
+        caption.textContent = shot.text;
+        title.textContent = (current + 1) + ' of ' + shots.length;
+        img.src = shot.src;
+        if (img.complete && img.naturalWidth) place();
+        if (!large.contains(document.activeElement) && !el('shots-bar').contains(document.activeElement)) el('shots-next').focus({ focusVisible: false });
+    }
+
+    // One image pixel per screen pixel up to 150% scaling, shrunk only to fit,
+    // and positioned on a whole screen pixel so sharp text stays sharp.
+    function place() {
+        const img = stage.firstChild;
+        if (!img || !img.naturalWidth) return;
+        const ratio = window.devicePixelRatio || 1;
+        const area  = stage.getBoundingClientRect();
+        const unit  = Math.min(ratio, CAPTURE);
+        const fit   = Math.min(1, area.width * unit / img.naturalWidth, area.height * unit / img.naturalHeight);
+        const w     = img.naturalWidth  / unit * fit;
+        const h     = img.naturalHeight / unit * fit;
+        const snap  = (origin, v) => Math.round((origin + v) * ratio) / ratio - origin;
+        img.style.width  = w + 'px';
+        img.style.height = h + 'px';
+        img.style.left   = snap(area.left, (area.width  - w) / 2) + 'px';
+        img.style.top    = snap(area.top,  (area.height - h) / 2) + 'px';
+        img.style.visibility = '';
+        // The caption keeps its own space at the bottom; lift it to just below the picture.
+        caption.style.transform = 'translateY(' + -Math.max(0, Math.floor((area.height - h) / 2)) + 'px)';
+    }
+
+    // ── Opening and closing ─────────────────────────────────────────────
+    // The address follows the gallery (#gallery), so it can be shared and the
+    // browser's Back button closes it.
+    function show() {
+        if (dialog.open) return;
+        document.documentElement.classList.add('gallery-lock');
+        dialog.showModal();
+        build();
+        showMosaic();
+    }
+
+    function hide() {
+        current = -1;
+        stage.replaceChildren();
+        if (dialog.open) dialog.close();
+        document.documentElement.classList.remove('gallery-lock');
+    }
+
+    function clearHash() {
+        if (location.hash === HASH) history.replaceState(null, '', location.pathname + location.search);
+        ownEntry = false;
+    }
+
+    function close() {
+        if (ownEntry && location.hash === HASH) { ownEntry = false; hide(); history.back(); }
+        else { hide(); clearHash(); }
+        opener.focus({ preventScroll: true, focusVisible: false });
+    }
+
+    function back() { if (current >= 0) showMosaic(); else close(); }
+
+    // The screenshot, and any ordinary link to #gallery (Resources).
+    [link, ...links].forEach((a) => {
+        a.addEventListener('click', (e) => {
+            if (e.button || e.ctrlKey || e.shiftKey || e.altKey || e.metaKey) return;
+            e.preventDefault();
+            opener = a;
+            ownEntry = true;
+            location.hash = HASH;
+        });
+    });
+    window.addEventListener('hashchange', () => {
+        if (location.hash === HASH) show(); else { ownEntry = false; hide(); }
+    });
+    window.addEventListener('resize', place);
+
+    el('shots-prev').onclick  = () => showLarge(current - 1);
+    el('shots-next').onclick  = () => showLarge(current + 1);
+    el('shots-all').onclick   = showMosaic;
+    el('shots-close').onclick = close;
+    grid.addEventListener('click',  (e) => { if (!tiles.contains(e.target)) close(); });
+    stage.addEventListener('click', (e) => { if (e.target === stage) showMosaic(); });
+    dialog.addEventListener('cancel', (e) => { e.preventDefault(); back(); });
+
+    dialog.addEventListener('keydown', (e) => {
+        if (e.ctrlKey || e.altKey || e.metaKey) return;
+        if (e.key === 'Escape') { e.preventDefault(); back(); return; }
+        const left = e.key === 'ArrowLeft', right = e.key === 'ArrowRight';
+        if (current >= 0) {
+            if (left || right) { e.preventDefault(); showLarge(current + (right ? 1 : -1)); }
+            return;
+        }
+        const columns = getComputedStyle(tiles).gridTemplateColumns.split(' ').length;
+        const step = left ? -1 : right ? 1 : e.key === 'ArrowUp' ? -columns : e.key === 'ArrowDown' ? columns : 0;
+        if (!step) return;
+        e.preventDefault();
+        const at = [...tiles.children].indexOf(document.activeElement);
+        const to = tiles.children[at < 0 ? 0 : at + step];
+        if (to) to.focus({ focusVisible: true });
+    });
+
+    if (location.hash === HASH) show();
+})();
+</script>
+<!-- END SCREENSHOT GALLERY -->
 </body>
 </html>
