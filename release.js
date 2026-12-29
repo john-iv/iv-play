@@ -2,11 +2,11 @@
    Bump per release; buildId is the field that drives the update check. */
 var IVPLAY = {
     version:    "2.24",
-    buildId:    "a0f0d156-e696-47ce-9685-d76f41d54960",
-    date:       "9:25 AM 12/28/2026",
+    buildId:    "74db0880-0d2f-4ae6-9f38-759063236bab",
+    date:       "11:49 PM 12/28/2026",
     url:        "https://github.com/john-iv/iv-play/releases",
-    artMameVer: "0.289 (mame0289-2949-g48971e985f2)",
-    artDate:    "9:27 PM 12/27/2026",
+    artMameVer: "0.289 (mame0289-2982-gf62b63c5dc5)",
+    artDate:    "4:47 PM 12/29/2026",
     notes: [
         "Parents View: One Row per Game, Clones Open in Place (New Default)",
         "Parents View Opens Other Software Versions in Place After a Ctrl-F Search",
